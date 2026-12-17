@@ -1,6 +1,6 @@
 # SEM-VOI · Is a second microscope image worth its cost?
 
-[Open the notebook in Colab](https://colab.research.google.com/github/Lham13/sem-voi/blob/main/SEM_VOI.ipynb) · [Download the interactive report](https://raw.githubusercontent.com/Lham13/sem-voi/main/results/index.html) · [Decision traces](results/roi_results.csv) · [راهنمای فارسی](START_FA.md)
+[Open the notebook in Colab](https://colab.research.google.com/github/Lham13/sem-voi/blob/main/SEM_VOI.ipynb) · [Download the interactive report](https://raw.githubusercontent.com/Lham13/sem-voi/main/results/index.html) · [Decision traces](results/roi_results.csv)
 
 A [Microscopy Hackathon 3](https://github.com/DL4EM/michack3-reliable-sem) experiment in measuring eutectic carbide area fraction. Each region starts with a low-dwell BSE image. Before requesting another view we ask how many percentage points of error it is likely to save, and what that improvement would cost.
 
