@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [{
+    "label": "SEM-VOI • Run experiment",
+    "type": "process",
+    "command": "python3",
+    "windows": {"command": "python"},
+    "args": ["run.py"],
+    "group": {"kind": "build", "isDefault": true},
+    "problemMatcher": [],
+    "presentation": {"reveal": "always", "panel": "dedicated", "clear": true}
+  }]
+}

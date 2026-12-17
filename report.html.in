@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEM-VOI · Is another image worth it?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e3b;background:#f2f4f5;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}main,header div{width:min(1120px,93%);margin:auto}header{background:#112f40;color:white;padding:24px 0 54px}h1{font-size:clamp(28px,4.2vw,46px);line-height:1.09;letter-spacing:-1.5px;margin:18px 0 10px}header p{color:#bdd6df;margin:0}b.brand,small,label,summary{font-size:12px;letter-spacing:.7px;font-weight:650}b.brand{color:#81e0c8}main{margin-top:-28px}section{padding:22px 25px;margin-bottom:16px;background:white;border:1px solid #dde5e9;border-radius:14px}section p{margin:6px 0;color:#516571}.flex{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.price{display:flex;flex-wrap:wrap;gap:5px}button,select{font:inherit;color:#173749;border:1px solid #ccdadd;background:#fff;border-radius:7px;padding:8px 14px;cursor:pointer}select{max-width:100%}button[aria-pressed=true]{background:#11675f;color:white;border-color:#11675f}.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border-top:1px solid #e3eaee;padding:18px 0 5px;gap:12px}.facts strong{display:block;font-size:32px;letter-spacing:-1px;line-height:1.2}.facts small,small{color:#516571}h2{margin:0 0 6px;font-size:21px;letter-spacing:-.4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.r{display:flex;align-items:center;gap:12px;padding:6px 0}.r span{min-width:78px;font-size:13px}.r b{min-width:62px;text-align:right;font-size:14px}.track{position:relative;flex:1;background:#edf1f5;height:12px;border-radius:3px}.bar{height:100%;position:absolute;background:#09786d;border-radius:3px}.bad{color:#a4471d}.flag{padding:12px 14px;background:#eef7f5;border-radius:8px;margin:12px 0}.flag b{color:#0c655b}table{width:100%;font-size:14px;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:9px 11px;border-bottom:1px solid #e6ebef}td:first-child,th:first-child{text-align:left}th{background:#f3f6f8;color:#506471;font-size:12px}.highlight{background:#e6f5f2;font-weight:650}.scroll{overflow:auto}footer{font-size:13px;margin:18px 0 35px;color:#536b77}a{color:#096758}summary{cursor:pointer}details{margin-top:14px}#pics{display:flex;gap:10px;margin:12px 0}figure{flex:1;margin:0}figcaption{font-size:12px}img{display:block;width:100%;border-radius:6px;margin-bottom:5px}#note{font-size:13px;margin-top:12px}@media(max-width:810px){.two{display:block}.facts{grid-template-columns:1fr 1fr}section{padding:16px}.facts strong{font-size:26px}}
+</style>
+<header><div><b class="brand">SEM-VOI &nbsp; / &nbsp; MICROSCOPY HACKATHON 3</b>
+<h1>Is another image worth it?</h1><p>12 regions · 3 held-out specimens · 48 recorded views of high-chromium cast iron</p></div></header>
+<main>
+<section>
+<div class="flex" style="margin-bottom:18px"><label for="method">ESTIMATING THE VALUE OF INFORMATION</label><select id="method"><option value="runs">Primary · Similarity model</option><option value="prior">Exploratory · Training prior</option></select></div>
+<div class="flex"><div><h2>Set the price of another view</h2><p>Higher prices require a larger predicted reduction in error.</p></div><div class="price" id="prices"></div></div>
+<small>Price in percentage points (pp) per million dwell proxy units. Every region starts with low-dwell BSE.</small>
+<div id="facts" class="facts"></div>
+<div class="flag" id="verdict"></div>
+</section>
+<div class="two">
+<section>
+<h2>Before the next image</h2>
+<p>Choose a region to inspect its predicted value.</p>
+<select id="region" aria-label="Region"></select>
+<div id="pics"></div>
+<div class="scroll"><table><thead><tr><th>Next view</th><th>Gain (pp)</th><th>Price × cost</th><th>Net (pp)</th></tr></thead><tbody id="gains"></tbody></table></div>
+<div id="decision" class="flag"></div><div id="reveal"></div>
+</section>
+<section><h2>What actually helped?</h2>
+<p>Observed reduction in absolute error per region. Reference labels are only used for scoring.</p>
+<div id="bars"></div>
+<small>Orange means more error. Teal means less. A dash means there was no second view. Select a row to inspect it.</small></section>
+</div>
+<section><h2>Compare acquisition policies</h2>
+<p>All rows include the initial BSE cost. The optional reliability gate can withhold a result after paying for a view.</p>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Extra views</th><th>Accepted</th><th>Within 5 pp</th><th>Wrong</th><th>MAE (pp)</th><th>Mean cost (M)</th></tr></thead><tbody id="policies"></tbody></table></div>
+<div id="note"></div>
+<details><summary>How to read these results</summary>
+<p>MAE is mean absolute error in percentage points of carbide area. For each specimen we average only accepted errors. Then we average the nonempty specimens. A dash means no accepted predictions. Compare methods at similar coverage. M is one million units of dwell in microseconds multiplied by crop pixels. It is a relative cost, not measured time or dose.</p>
+<p>The exploratory training-prior variant was added after inspecting initial outcomes. It estimates current BSE risk from the average absolute distance to the eight training labels. Both variants estimate future risks using image similarity.</p><p>The primary policy estimates paired error reductions from the other two specimens using similarity to the initial BSE measurement. It selects the highest positive net value or keeps BSE. The next estimate replaces the first. A second view can make the estimate worse. Reliability scores are heuristics. Three specimens are too few to establish generalization.</p></details>
+</section>
+<footer>Exploratory replay · <a href="https://github.com/Lham13/sem-voi">Code &amp; notebook</a> · <a href="https://github.com/DL4EM/michack3-reliable-sem">MicHack3 protocol</a><br>HCCI v1 by B.-I. Bachmann, M. Stiefel, M. Müller and F. T. Mücklich · <a href="https://doi.org/10.5281/zenodo.21931379">Zenodo 21931379</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Central crops, thumbnails and derived measurements.</footer>
+</main>
+<script>
+const db=__RESULTS__, el=id=>document.getElementById(id), f=x=>x==null?'—':x.toFixed(2),sg=x=>(x>0?'+':'')+f(x);
+const start='bse_low', names={training_mean:'Training mean',bse_low:'BSE low',se_low:'SE low',bse_high:'BSE high',se_high:'SE high',voi:'Value of information',voi_gate:'VOI + gate',risk_matched:'Risk ranking'};
+let active=db.runs, run=db.runs.find(r=>r.price===db.default), idx=0;
+function choose(i){idx=i;el('region').selectedIndex=i;draw()}
+function draw(){
+ const s=run.stats.voi, b=run.stats.bse_low, rand=run.random, rows=run.rows, r=rows[idx];
+ el('prices').innerHTML=active.map((a,j)=>`<button aria-pressed="${run===a}" onclick="run=active[${j}];draw()">${a.price}</button>`).join('');
+ el('facts').innerHTML=[[s.upgrades+' / 12','SECOND VIEWS'],[f(s.mae_pp)+' pp','MEAN ABSOLUTE ERROR'],[s.correct+' / 12','WITHIN 5 PP'],[s.cost_M.toFixed(3)+' M','MEAN COST']].map(([v,l])=>`<div><small>${l}</small><strong>${v}</strong></div>`).join('');
+ const help=rows.filter(x=>x.actual_gain_pp>0).length,hurt=rows.filter(x=>x.actual_gain_pp<0).length;
+ el('verdict').innerHTML=`<b>${help} improved · ${hurt} worsened · ${12-s.upgrades} stayed on BSE.</b> Change in mean error vs. BSE alone is ${sg(s.mae_pp-b.mae_pp)} pp. Equal-cost random selection averages ${f(rand.mean_pp)} pp across ${rand.plans} distinct plan(s).`;
+ el('pics').innerHTML=[start,...(r.view===start?[]:[r.view])].map(v=>db.pics?.[r.roi]?.[v]?`<figure><img alt="${names[v]} crop" src="${db.pics[r.roi][v]}"><figcaption>${names[v]}</figcaption></figure>`:'').join('');
+ el('gains').innerHTML=['se_low','bse_high','se_high'].map(v=>{const g=r['gain_'+v+'_pp'],fee=run.price*r['cost_'+v+'_M'];return `<tr class="${v===r.view?'highlight':''}"><td>${names[v]}</td><td>${sg(g)}</td><td>${f(fee)}</td><td>${sg(g-fee)}</td></tr>`}).join('');
+ el('decision').innerHTML=`<b>${r.view===start?'Keep BSE low':'Acquire '+names[r.view]}</b> · ${r.view===start?'No positive net value.':'Expected net benefit '+f(r.net_pp)+' pp.'} Initial estimate ${f(r.first_pct)}%.`;
+ el('reveal').innerHTML=`<b>After scoring</b><p>Estimate ${f(r.estimate_pct)}% · Reference ${f(r.reference_pct)}% · Error ${f(r.error_pp)} pp</p><small>Estimated final error ${f(r.final_risk_pp)} pp. Optional gate would ${r.final_risk_pp<=db.gate?'accept':'abstain'}.</small>`;
+ const m=Math.max(1,...rows.map(t=>Math.abs(t.actual_gain_pp)));
+ el('bars').innerHTML=rows.map((x,i)=>{const g=x.actual_gain_pp,w=Math.abs(g)*50/m;return `<button class="r" onclick="choose(${i})" style="width:100%;border:0;background:${idx===i?'#e9f1f2':'white'}" title="${x.roi}"><span>${['Cast','0 h','9 h'][Math.floor(i/4)]} · ${i%4+1}</span><div class="track"><div class="bar" style="width:${w}%;left:${g<0?50-w:50}%;background:${g<0?'#c76332':'#0c8075'}"></div></div><b class="${g<0?'bad':''}">${x.view===start?'—':sg(g)}</b></button>`}).join('');
+ el('policies').innerHTML=Object.entries(run.stats).map(([k,x])=>`<tr class="${k==='voi'?'highlight':''}"><td>${names[k]}</td><td>${x.upgrades}</td><td>${x.accepted}/12</td><td>${x.correct}</td><td>${x.wrong}</td><td>${f(x.mae_pp)}</td><td>${x.cost_M.toFixed(3)}</td></tr>`).join('');
+ el('note').textContent='Gate threshold '+db.gate+' pp. Equal-cost random MAE range '+f(rand.min_pp)+' to '+f(rand.max_pp)+' pp. The random comparison preserves the number of each view and total cost per specimen.'+(rand.plans===1?' Only one plan fits this budget, so random selection is identical.':'');
+}
+el('region').innerHTML=run.rows.map(r=>'<option>'+r.roi.replaceAll('_',' ')+'</option>').join('');
+el('method').onchange=e=>{active=db[e.target.value];run=active.find(a=>a.price===run.price);draw()};
+el('region').onchange=e=>choose(e.target.selectedIndex);
+choose(Math.max(0,run.rows.findIndex(r=>r.view!==start)));
+</script>
+</html>
