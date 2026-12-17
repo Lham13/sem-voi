@@ -42,6 +42,12 @@ Default price is 1 percentage point (pp) per million dwell proxy units. Full cov
 
 [Per-specimen scores](results/specimens.csv) · [Price sweep](results/sweep.csv) · [Summary and exact random ranges](results/summary.json)
 
+### Independent check against the starter
+
+We rebuilt the experiment from the Zenodo subset using the official data preparation script. All 48 central image crops and all 12 binary masks matched the preliminary inputs pixel for pixel. The replay produced the same acquisition decisions. Six unit tests cover the price rule, withheld test information, group splits, costs and comparator bounds.
+
+We also ran the [official baseline script](https://github.com/DL4EM/michack3-reliable-sem/blob/main/scripts/run_baseline.py) with its default seed 17, 50% upgrade fraction and both threshold methods. The [starter controls](results/starter_controls.csv) give 15.67 pp MAE for Otsu on low BSE alone and 15.09 pp for its quality gate. These contextual checks use a different measurement model and budget. Our matched random comparisons above isolate the acquisition choice with the same measurement model.
+
 ## Method
 
 1. **Measure.** For each view, encode smoothed intensity, local fine-scale roughness and local contrast in an 8 × 8 × 8 histogram. Learn the fraction of carbide pixels in each bin using only training specimens, with smoothing and shrinkage. Average the estimated pixel probabilities to predict area fraction. These soft estimates are trained separately for each detector and dwell.

@@ -80,8 +80,8 @@
       "wrong_accepted": 0.75,
       "pooled_wrong_accepted": 0.75,
       "mae_pp": 13.389103857570376,
-      "cost_M": 10.905190399999999,
-      "total_M": 130.8622848,
+      "cost_M": 10.905190400000002,
+      "total_M": 130.86228480000003,
       "nonempty_folds": 3
     },
     "se_high": {
@@ -95,8 +95,8 @@
       "wrong_accepted": 0.8333333333333334,
       "pooled_wrong_accepted": 0.8333333333333334,
       "mae_pp": 9.380188029092864,
-      "cost_M": 10.905190399999999,
-      "total_M": 130.8622848,
+      "cost_M": 10.905190400000002,
+      "total_M": 130.86228480000003,
       "nonempty_folds": 3
     },
     "voi": {
